@@ -1,0 +1,14 @@
+{
+    "slug": "tennis",
+    "name": "RallyPoint",
+    "config": {
+        "primaryColor": "#28cd41",
+        "terminology": {
+            "match": "Rally"
+        }
+    },
+    "schema": {
+        "ntrp": "slider",
+        "hand": "select"
+    }
+}

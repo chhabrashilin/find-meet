@@ -1,0 +1,14 @@
+{
+    "slug": "startup",
+    "name": "FoundersConnect",
+    "config": {
+        "primaryColor": "#007AFF",
+        "terminology": {
+            "match": "Connect"
+        }
+    },
+    "schema": {
+        "role": "text",
+        "stage": "select"
+    }
+}
