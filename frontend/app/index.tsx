@@ -4,10 +4,12 @@ import { View, Text, TouchableOpacity, StyleSheet, FlatList, ActivityIndicator }
 import { useVertical } from '../src/context/VerticalContext';
 import { useTheme } from '../src/context/ThemeContext';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
 export default function VerticalSwitcher() {
     const { availableVerticals, switchVertical, currentVertical, isLoading } = useVertical();
     const theme = useTheme();
+    const router = useRouter();
 
     return (
         <SafeAreaView style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -31,7 +33,10 @@ export default function VerticalSwitcher() {
                                 styles.card,
                                 { backgroundColor: theme.colors.background, borderColor: theme.colors.primary }
                             ]}
-                            onPress={() => switchVertical(item.slug)}
+                            onPress={async () => {
+                                await switchVertical(item.slug);
+                                router.push(`/${item.slug}/profile`);
+                            }}
                         >
                             <Text style={[styles.verticalName, { color: theme.colors.text }]}>{item.name}</Text>
                             <Text style={[styles.verticalSlug, { color: theme.colors.secondary }]}>@{item.slug}</Text>
